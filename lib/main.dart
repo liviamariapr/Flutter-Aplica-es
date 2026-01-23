@@ -1,27 +1,60 @@
 import 'package:flutter/material.dart';
-import './questao.dart';
-import './respostas.dart';
+import './questionario.dart';
+import './resultado.dart';
 main(){
 
   runApp(PerguntaApp());
 }
 class _PerguntaAppState extends State<PerguntaApp>{
-      var _ap=0;
-      final List<Map<String, Object>> _perguntas= const [ { 'texto': 'Qual seu animal favorito?', 'respostas': ['Cutia','Coelho',' Cachorro','Gato'],},{'texto':'Qual sua comida favorita?' , 'respostas': ['Chocolate','Feijao','Pao','Cafe'],},];
+      var _perguntaSelecionada=0;
+      int pontuacaoTotal=0;
+      final List<Map<String, Object>> _perguntas= const [ 
+        { 'texto': 'Qual seu animal favorito?', 'respostas': [
+          { 'texto': 'Cutia', 'nota':2},
+          { 'texto': 'Coelho', 'nota':5},
+          { 'texto': 'Elefante', 'nota':8},
+          {'texto': 'Sapo', 'nota':1},
+          ],},
+          { 'texto': 'Qual sua cor favorita?', 'respostas': [
+          { 'texto': 'Azul', 'nota':10},
+          { 'texto': 'Roxo', 'nota':5},
+          { 'texto': 'Verde', 'nota':1},
+          {'texto': 'Amarelo', 'nota':4},
+          ],},
+          { 'texto': 'Qual sua comida favorita?', 'respostas': [
+          { 'texto': 'Chocolate', 'nota':1},
+          { 'texto': 'Feijão', 'nota':10},
+          { 'texto': 'Pão', 'nota':3},
+          {'texto': 'Café', 'nota':8},
+          ],},
+          { 'texto': 'Qual tipo de filme favorito?', 'respostas': [
+          { 'texto': 'Terror', 'nota':1},
+          { 'texto': 'Comédia', 'nota':5},
+          { 'texto': 'Romance', 'nota':6},
+          {'texto': 'Drama', 'nota':7},
+          ],},
+        ];
 
-      void  _responder(){
+      void  _responder(int pontuacaoTotal){
         if(temPerguntaSelecionada){
         setState((){
-               _ap++;
+               _perguntaSelecionada++;
+               pontuacaoTotal+=pontuacaoTotal;
         });
         }
       }
+      void reiniciarQuestionario(){
+        setState((){
+          _perguntaSelecionada=0;
+          pontuacaoTotal=0;
+        });
+      }
       bool get temPerguntaSelecionada{
-         return _ap < _perguntas.length;
+         return _perguntaSelecionada< _perguntas.length;
       }
        Widget build(BuildContext context){
-      List<String> respostas = temPerguntaSelecionada ?
-       _perguntas[_ap].cast()['respostas'] 
+      List<Map<String,Object>> respostas = temPerguntaSelecionada ?
+       _perguntas[_perguntaSelecionada].cast()['respostas'] 
        : [] ;
       
   
@@ -30,19 +63,11 @@ class _PerguntaAppState extends State<PerguntaApp>{
           
             home: Scaffold(
               appBar: AppBar(
-                title: Text('Perguntas Incriveis e Fofas'),
+                title: Text('Perguntas Incríveis e Fofas'),
               ),
-              body: temPerguntaSelecionada ? Column( 
-                children: [
-                  Questao(_perguntas[_ap]['texto'].toString()),
-                 ...respostas.map((t)=>Respostas(t,_responder)).toList(),
-                ],
-              ) : Center(
-                  child: Text(
-                    'Parabéns!',
-                    style: TextStyle(fontSize: 28),
-                  )
-              ),
+              body: temPerguntaSelecionada ? Questionario(perguntas: _perguntas, perguntaSelecionada: _perguntaSelecionada, responder: _responder) 
+              : Resultado(pontuacaoTotal,reiniciarQuestionario),
+        
             ),
       );
       }
