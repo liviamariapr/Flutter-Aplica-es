@@ -6,11 +6,11 @@ class Resultado extends StatelessWidget{
   final void Function () quandoReiniciarQuestionario;
   Resultado(this.pontuacaoTotal,this.quandoReiniciarQuestionario);
   String get fraseResultado{
-    if(pontuacaoTotal >= 15){
+    if(pontuacaoTotal < 8){
       return 'Parabéns! Você é incrível!';
-    } else if (pontuacaoTotal >= 20){
+    } else if (pontuacaoTotal <12){
       return 'Muito bom! Você tem ótimos gostos!';
-    } else if (pontuacaoTotal >= 30){
+    } else if (pontuacaoTotal <20){
       return 'Legal! Você é bem interessante!';
     } else {
       return 'Hmm... Que pena! Tente novamente!';
@@ -18,6 +18,7 @@ class Resultado extends StatelessWidget{
   }
   Widget build (BuildContext context){
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Center( 
                        child: Text(
@@ -32,7 +33,7 @@ class Resultado extends StatelessWidget{
                     'Reiniciar Questionário?',
                     style: TextStyle(
                       fontSize: 18,
-                      color: Colors.blue,
+                      color: const Color.fromARGB(255, 33, 243, 79),
                     ),
                   ),
                 ),

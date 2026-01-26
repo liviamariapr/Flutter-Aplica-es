@@ -8,7 +8,7 @@ class Respostas extends StatelessWidget{
           width: double.infinity,
           child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
+                        backgroundColor: const Color.fromARGB(255, 33, 243, 79),
                         foregroundColor: Colors.white
                       ),
                       child: Text(texto),

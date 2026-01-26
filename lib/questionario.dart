@@ -22,8 +22,8 @@ class Questionario extends StatelessWidget{
                  ...respostas.map((resp) {
                   return Respostas(resp['texto'].toString(),
                   ()=>responder(int.parse(resp['nota'].toString())),
-              
-              );}).toList(),
+                  );
+                 }).toList(),       
               ],
     );
                  }

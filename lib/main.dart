@@ -35,12 +35,13 @@ class _PerguntaAppState extends State<PerguntaApp>{
           ],},
         ];
 
-      void  _responder(int pontuacaoTotal){
+      void  _responder(int pontuacao){
         if(temPerguntaSelecionada){
         setState((){
                _perguntaSelecionada++;
-               pontuacaoTotal+=pontuacaoTotal;
+               pontuacaoTotal+=pontuacao;
         });
+        print(pontuacaoTotal);
         }
       }
       void reiniciarQuestionario(){
@@ -53,17 +54,13 @@ class _PerguntaAppState extends State<PerguntaApp>{
          return _perguntaSelecionada< _perguntas.length;
       }
        Widget build(BuildContext context){
-      List<Map<String,Object>> respostas = temPerguntaSelecionada ?
-       _perguntas[_perguntaSelecionada].cast()['respostas'] 
-       : [] ;
-      
   
-
         return MaterialApp( 
           
             home: Scaffold(
               appBar: AppBar(
-                title: Text('Perguntas Incríveis e Fofas'),
+                backgroundColor: const Color.fromARGB(255, 33, 243, 79),
+                title: Text('Perguntas'),
               ),
               body: temPerguntaSelecionada ? Questionario(perguntas: _perguntas, perguntaSelecionada: _perguntaSelecionada, responder: _responder) 
               : Resultado(pontuacaoTotal,reiniciarQuestionario),
